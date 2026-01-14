@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anonymous Shadow Walker - Official Hub</title>
+  <style>
+    /* --- CSS RESET & FONTS --- */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Orbitron:wght@500&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 50px;
+    }
+
+    /* --- MARQUEE BAR --- */
+    .marquee-container {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      border-bottom: 1px solid #00ff00;
+      padding: 10px 0;
+    }
+    
+    marquee {
+      font-family: 'Courier New', monospace;
+      color: #00ff00;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      text-align: center;
+      padding: 30px 20px;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      background: linear-gradient(to right, #ccff00, #00ff00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #b0c4de;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .alert-banner {
+      background: rgba(255, 0, 0, 0.2);
+      border: 1px solid #ff0000;
+      color: #ff4d4d;
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: inline-block;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    /* --- GRID LAYOUT --- */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      width: 95%;
+      max-width: 1300px;
+      margin: 20px auto;
+    }
+
+    /* --- CARDS --- */
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      transition: transform 0.3s ease, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #00ff00;
+    }
+
+    .card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      color: #00ff00;
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+      padding-bottom: 10px;
+      text-align: center;
+    }
+
+    /* --- BUTTONS --- */
+    .link-btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e0e0e0;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      font-size: 0.85rem;
+      border-left: 3px solid transparent;
+    }
+
+    .link-btn:hover {
+      background: rgba(0, 255, 0, 0.1);
+      color: #fff;
+      border-left: 3px solid #00ff00;
+      padding-left: 15px;
+    }
+
+    /* --- INFO SECTION --- */
+    .dev-section {
+      width: 90%;
+      max-width: 800px;
+      margin-top: 40px;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      border-radius: 15px;
+      border: 1px solid #00ff00;
+    }
+
+    .dev-img {
+      width: 250px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 2px solid #00ff00;
+    }
+
+    .toggle-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: 1px solid #00ff00;
+      color: #00ff00;
+      padding: 10px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .action-btn:hover {
+      background: #00ff00;
+      color: #000;
+    }
+
+    .info-box {
+      display: none;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: left;
+      margin-top: 15px;
+    }
+
+    .info-box h2 { color: #ccff00; margin-bottom: 10px; }
+    .info-box a { color: #00f7ff; text-decoration: none; }
+
+    .warning-footer {
+      margin-top: 30px;
+      background: #ff0000;
+      color: white;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+.nasheed-section {
+      width: 90%;
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid #00ff00;
+      border-radius: 15px;
+    }
+
+    .nasheed-title {
+      font-family: 'Orbitron', sans-serif;
+      color: #ccff00;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    audio { width: 100%; }
+  </style>
+</head>
+<body>
+
+  <div class="marquee-container">
+    <marquee behavior="scroll" direction="left">
+      🔶🔶 Anonymous Shadow Walker: "Shadows Don’t Ask Permission. Unseen. Unheard. Unstoppable." 🔶🔶
+    </marquee>
+  </div>
+
+  <header class="hero">
+    <h1>Anonymous Shadow walker</h1>
+    <div class="subtitle">Official Cyber Resource Hub</div>
+    <div class="alert-banner">All Reports in One Site</div>
+  </header>
+
+  <div class="grid-container">
+
+<section class="nasheed-section">
+    <div class="nasheed-title">🎵 Click For Play Audio</div>
+    <audio controls loop>
+      <source src="https://raw.githubusercontent.com/Rajon6969/My-bg/refs/heads/main/Nasheed%20-%20Liyakun%20Yawmuka%20(%20Nasheed%20Remix%20)%20_LiyakunYawmuka(MP3_160K).mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <p style="color:#ccff00; font-size:0.9rem; margin-top:10px; text-align:center;"></p>
+  </section>
+
+    <div class="card">
+      <div class="card-title">🛡 Phishing & Malware</div>
+      <a href="https://safebrowsing.google.com/safebrowsing/report_phish/" class="link-btn" target="_blank">Report Phishing (Google)</a>
+      <a href="https://www.microsoft.com/en-us/wdsi/Error/404?aspxerrorpath=/en-us/wdsi/support/report-unsafe-site-guest" class="link-btn" target="_blank">Report Unsafe Site (MS)</a>
+      <a href="https://www.virustotal.com/gui/home/upload" class="link-btn" target="_blank">Virus & Malware Checker</a>
+      <a href="https://example.com/phishing" class="link-btn" target="_blank">Report Phishing Link (Alt)</a>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔵 Facebook Reports</div>
+      <a href="https://m.facebook.com/help/contact/295309487309948" class="link-btn" target="_blank">Imposter Account Report</a>
+      <a href="https://m.facebook.com/help/contact/430253071144967" class="link-btn" target="_blank">Defamation Report</a>
+      <a href="https://m.facebook.com/help/contact/trademarkform" class="link-btn" target="_blank">Trademark Violation</a>
+      <a href="https://m.facebook.com/help/contact/516343134409068" class="link-btn" target="_blank">Facebook Violation Report</a>
+      <a href="https://m.facebook.com/help/contact/207005222725325" class="link-btn" target="_blank">Sex Offender Report</a>
+      <a href="https://m.facebook.com/help/contact/274459462613911" class="link-btn" target="_blank">Something Report</a>
+      <a href="https://m.facebook.com/help/contact/209046679279097" class="link-btn" target="_blank">Child Account (Under 13)</a>
+      <a href="https://m.facebook.com/help/266814220000812/" class="link-btn" target="_blank">Group Report</a>
+      <a href="https://m.facebook.com/help/355811251195044/" class="link-btn" target="_blank">Page Report</a>
+      <a href="https://m.facebook.com/help/327689333983073" class="link-btn" target="_blank">18+ Content Report</a>
+      <a href="https://m.facebook.com/help/212722115425932" class="link-btn" target="_blank">Abusive Report</a>
+      <a href="https://m.facebook.com/groups/712854522390211/" class="link-btn" target="_blank">Child Care Violation</a>
+      <a href="https://m.facebook.com/help/contact/copyrightform" class="link-btn" target="_blank">Copyright Report</a>
+      <a href="https://web.facebook.com/help/contact/278770247037228" class="link-btn" target="_blank">Indian Grievance Official</a>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🟣 Instagram Reports</div>
+      <a href="https://help.instagram.com/contact/653100351788502" class="link-btn" target="_blank">Defamation Report</a>
+      <a href="https://help.instagram.com/contact/636276399721841" class="link-btn" target="_blank">Threads Report</a>
+      <a href="https://help.instagram.com/contact/778323897161220" class="link-btn" target="_blank">Violations Report</a>
+      <a href="https://help.instagram.com/874680996209917" class="link-btn" target="_blank">Legal Removal</a>
+      <a href="https://help.instagram.com/1359806704386690" class="link-btn" target="_blank">Grievance Report</a>
+      <a href="https://help.instagram.com/370054663112398" class="link-btn" target="_blank">Imposter Report</a>
+      <a href="https://help.instagram.com/contact/334013860059654" class="link-btn" target="_blank">Sex Offender Report</a>
+      <a href="https://help.instagram.com/484700649522086" class="link-btn" target="_blank">Something Report</a>
+      <a href="https://help.instagram.com/517920941588885" class="link-btn" target="_blank">Child (Under 13) Report</a>
+      <a href="https://help.instagram.com/165828726894770" class="link-btn" target="_blank">Abuse Report</a>
+      <a href="https://help.instagram.com/contact/552695131608132" class="link-btn" target="_blank">Copyright Report</a>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎵 TikTok Reports</div>
+      <a href="https://www.tiktok.com/legal/report/us-privacy" class="link-btn" target="_blank">Account Privacy Report</a>
+      <a href="https://www.tiktok.com/legal/report/feedback" class="link-btn" target="_blank">Report a Problem / Underage</a>
+      <a href="https://support.tiktok.com/en/safety-hc/account-and-user-safety/content-violations-and-bans" class="link-btn" target="_blank">Content Violation</a>
+      <a href="https://support.tiktok.com/en/safety-hc/report-a-problem/report-sexual-abuse" class="link-btn" target="_blank">Sexual Abuse Report</a>
+      <a href="https://support.tiktok.com/en/safety-hc/report-a-problem/report-cyberbullying" class="link-btn" target="_blank">Bullying Report</a>
+      <a href="https://www.tiktok.com/legal/report/Copyright" class="link-btn" target="_blank">Copyright Report</a>
+      <a href="https://www.tiktok.com/legal/report/submit-requests" class="link-btn" target="_blank">Impersonation Report</a>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📞 Live Chat & Official</div>
+      <a href="https://www.bkash.com/en/help/livechat" class="link-btn" target="_blank">Bkash Live Chat</a>
+      <a href="https://nagad.com.bd/contact/" class="link-btn" target="_blank">Nagad Official Complain</a>
+      <a href="https://www.grameenphone.com/personal/customer-service/online-customer-service" class="link-btn" target="_blank">My GP Online Service</a>
+      <a href="https://www.robi.com.bd/en/personal/support" class="link-btn" target="_blank">Robi Official Support</a>
+      <a href="https://www.bd.airtel.com/en/support" class="link-btn" target="_blank">Airtel BD Support</a>
+      <a href="https://banglalinkpabna.blogspot.com/p/chat-with-us.html?m=1" class="link-btn" target="_blank">Banglalink Chat</a>
+      <a href="https://www.cid.gov.bd/hot-line-number-for-cyber-complain" class="link-btn" target="_blank">🇧🇩 BD Cyber Crime (CID)</a>
+    </div>
+
+  </div>
+
+  <section class="dev-section">
+    <img src="https://i.ibb.co.com/FLSV8sqX/IMG-20260113-100723-630.jpg" alt="Team Logo" class="dev-img">
+
+    <div class="toggle-buttons">
+      <button class="action-btn" onclick="toggleInfo('developer')">👨‍💻 Developer</button>
+      <button class="action-btn" onclick="toggleInfo('team')">👥 Team Info</button>
+      <button class="action-btn" onclick="toggleInfo('support')">🛠️ Support</button>
+    </div>
+
+    <div id="team" class="info-box">
+      <h2>🚩 Team Info</h2>
+      <p><strong>Team:</strong> Anonymous Shadow Walker</p>
+
+      <p><strong>Telegram:</strong> <a href="https://t.me/anonymousshadowwalker" target="_blank">Visit Our Channel</a></p>
+    </div>
+
+    <div id="support" class="info-box">
+      <h2>🛠️ Support Tools</h2>
+      <p>Need extra help? Dm Here:</p>
+      <p><a href="https://t.me/bitsnatcherr" target="_blank">Click Here for Message</a></p>
+    </div>
+
+    <div class="warning-footer">
+      ⚠️ দয়া করে কেউ খারাপ কাজে ব্যবহার করবেন না ⚠️
+    </div>
+  </section>
+
+  <script>
+    function toggleInfo(id) {
+      var allBoxes = document.querySelectorAll('.info-box');
+      allBoxes.forEach(box => box.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
